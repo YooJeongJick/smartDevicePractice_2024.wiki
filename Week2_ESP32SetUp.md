@@ -32,5 +32,22 @@ ESP32 설정
 
 이후 왼쪽 옆에 보드매니저 아이콘을 선택하고, esp32를 검색해서 설치한다.   
 ![NWeek2_200221](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bc03b6f6-fbf2-47df-a57a-334297e11570)   
-<U>※ 설치에 오랜 시간이 걸림</U>
+<U>※ 설치에 오랜 시간이 걸림</U>   
+
+설치가 완료되었다면, ESP32와 컴퓨터를 USB 케이블로 연결하고, 장치 관리자에 접속한다.   
+(장치 관리자의 단축키는 윈도우 + X 클릭 후 M)   
+
+해당 장치 관리자에서 다음과 같은 과정을 거친다.   
+`기타 장치 > CP210x 포트 > (마우스 오른쪽 클릭)드라이버 업데이트 > 내 컴퓨터에서 드라이버 찾아보기`   
+
+이후 컴퓨터에서 드라이버 찾아보기 창이 뜨는데,   
+찾아보기를 통해 <U>CP210x 압축 파일을 해제한 위치를 가져와야 한다.</U>   
+
+다시 아두이노 IDE를 열고,   
+왼쪽 위에 위치한 ▼ > Select other board and port… 창을 클릭한다.   
+![Week2_210841](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/14b4714c-fb4b-4fa8-990b-bfbdffd873a9)   
+
+그러면 다음과 같은 창이 뜨는데, DOIT ESP32 DEVKIT V1 보드와 케이블의 포트 위치를 선택한다.   
+![NWeek2_211028](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2df54f71-a6f3-415b-b9f8-a66e8f3ba3da)   
+<U>※ 포트의 위치는 장치 관리자 > 포트 > …CP210x…(포트 위치)</U>
 
