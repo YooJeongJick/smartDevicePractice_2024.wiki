@@ -8,8 +8,8 @@
 아두이노 IDE 설치
 =
 아두이노 IDE는 다음 사이트에서 설치할 수 있다.   
-https://www.arduino.cc/en/software
-![Week2_111206](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b1c735c4-d396-4ccd-882e-b42e5d205939)
-![Week2_111217](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/0ec6506a-76ba-43d5-911f-778dca84e9e2)
-![Week2_111241](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/5350111b-dc85-4e1c-9c23-633c57e7916e)   
+https://www.arduino.cc/en/software   
+![NWeek2_111206](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/199001e1-7537-4720-9753-7a126c7978cd)   
+![NWeek2_111217](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/879100bf-15e8-4390-beea-db95ae7660e4)   
+![NWeek2_111241](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e1563624-3b34-4c56-9a7a-f5f9b93cad28)   
 설치 과정에서는 계속해서 다음 버튼을 누른다.
