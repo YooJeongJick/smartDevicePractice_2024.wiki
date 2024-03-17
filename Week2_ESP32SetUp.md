@@ -25,5 +25,12 @@ ESP32 설정
 =
 설치한 아두이노 IDE를 열고, 왼쪽 위에 위치한 File > Preferences… 창을 클릭한다.   
 ![NWeek2_195903](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8c4b90e2-b842-4a17-b561-560f023c935b)   
+
 그러면 설정 창이 생성되는데, 아래 쪽 Additional boards manager URLs 칸에 다음과 같은 링크를 작성한다.   
-`https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json`
+`https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json`   
+![NWeek2_200015](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d0c00ef2-72d3-4744-8e19-ee7898008d50)   
+
+이후 왼쪽 옆에 보드매니저 아이콘을 선택하고, esp32를 검색해서 설치한다.   
+![NWeek2_200221](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bc03b6f6-fbf2-47df-a57a-334297e11570)   
+<U>※ 설치에 오랜 시간이 걸림</U>
+
