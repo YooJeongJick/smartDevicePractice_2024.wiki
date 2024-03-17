@@ -56,6 +56,6 @@ ESP32 설정
 ![N스크린샷 2024-03-15 192118](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/85658beb-b219-4b41-b051-7c529b81d8ec)   
 
 이후, 생성된 예제 창에서 왼쪽 위에 있는 화살표 아이콘을 클릭하면 Blink 예제가 실행된다.   
-![N스크린샷 2024-03-15 212415](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/c8a057cf-cd21-4eb4-987b-2cf20f780c0a)
-
+![N스크린샷 2024-03-15 212415](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/c8a057cf-cd21-4eb4-987b-2cf20f780c0a)   
+![20240315_192028_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/566235b2-6400-44f5-954c-06d07d4d3ce8)
 
