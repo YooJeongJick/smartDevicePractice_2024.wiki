@@ -49,5 +49,14 @@ ESP32 설정
 
 그러면 다음과 같은 창이 뜨는데, DOIT ESP32 DEVKIT V1 보드와 케이블의 포트 위치를 선택한다.   
 ![NWeek2_211028](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2df54f71-a6f3-415b-b9f8-a66e8f3ba3da)   
-<U>※ 포트의 위치는 장치 관리자 > 포트 > …CP210x…(포트 위치)</U>
+<U>※ 포트의 위치는 장치 관리자 > 포트 > …CP210x…(포트 위치)</U>   
+
+내부 LED 점멸 실습(Blink 실습)
+=
+아두이노 IDE에서 왼쪽 위에 위치한 File > Examples > 01.Basics > Blink 창을 클릭한다.   
+![N스크린샷 2024-03-15 192118](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/85658beb-b219-4b41-b051-7c529b81d8ec)   
+
+이후, 생성된 예제 창에서 왼쪽 위에 있는 화살표 아이콘을 클릭하면 Blink 예제가 실행된다.   
+![N스크린샷 2024-03-15 212415](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/c8a057cf-cd21-4eb4-987b-2cf20f780c0a)
+
 
