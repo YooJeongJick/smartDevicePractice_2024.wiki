@@ -31,7 +31,6 @@ ESP32 설정
 ![NWeek2_200015](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d0c00ef2-72d3-4744-8e19-ee7898008d50)   
 
 이후 왼쪽 옆에 보드매니저 아이콘을 선택하고, esp32를 검색해서 설치한다.   
-![NWeek2_200221](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bc03b6f6-fbf2-47df-a57a-334297e11570)   
 <U>※ 설치에 오랜 시간이 걸림</U>   
 
 설치가 완료되었다면, ESP32와 컴퓨터를 USB 케이블로 연결하고, 장치 관리자에 접속한다.   
