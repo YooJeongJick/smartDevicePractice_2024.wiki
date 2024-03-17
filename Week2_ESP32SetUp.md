@@ -26,4 +26,4 @@ ESP32 설정
 설치한 아두이노 IDE를 열고, 왼쪽 위에 위치한 File > Preferences… 창을 클릭한다.   
 ![NWeek2_195903](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8c4b90e2-b842-4a17-b561-560f023c935b)   
 그러면 설정 창이 생성되는데, 아래 쪽 Additional boards manager URLs 칸에 다음과 같은 링크를 작성한다.   
-https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json
+`https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_dev_index.json`
