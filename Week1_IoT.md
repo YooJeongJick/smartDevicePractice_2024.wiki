@@ -1,3 +1,12 @@
+목차
+=
+- IoT란?
+- IoT  - Internet
+- IoT  - Things  
+
+<br>
+<br>
+
 IoT란?
 =
 ![슬라이드1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/de59752d-8271-40fc-8674-390ae20c6728)   
@@ -35,5 +44,5 @@ IoT  - Things
 
 <br>
 
-ESP32는 Espressif Systems에서 개발되었으며, 블루투스 및 Wife 기능을 보유하고 있으며,   
-추가적으로 아두이노와 호환이 가능하다는 특징 역시 가지고 있다.   
+ESP32는 Espressif Systems에서 개발되었으며, 블루투스 및 Wife 기능을 보유하고 있다.   
+추가적으로, 아두이노와 호환이 가능하다는 특징 역시 가지고 있다.   
