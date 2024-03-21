@@ -9,6 +9,26 @@
 <br>
 <br>
 
+예제 준비
+=
+이번 회차의 예제는 ESP32에 다양한 모듈을 연결시켜 진행하기 때문에,   
+회로 연결에 대한 기본적인 이해가 필수적이다.   
+
+<br>
+
+회로 연결 방법은 다음과 같이    
+모듈의 SVG 위치와 ESP32의 SVG위치를 맞춰서   
+점퍼케이블을 연결시켜주면 된다.   
+![프레젠테이션1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e4f7e3a0-1018-4cb0-9b59-ab30226908cd)   
+
+<br>
+
+이와 함께, 예제 코드는 작성은 앞서 설치한 Arduino IDE에서 진행하면 된다.   
+<https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week2_ESP32SetUp>   
+
+<br>
+<br>
+
 디지털 출력
 =
 디지털 출력 예제는 ESP32에서 디지털 출력을 사용해   
