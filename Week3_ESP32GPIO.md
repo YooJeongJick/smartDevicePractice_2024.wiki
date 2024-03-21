@@ -1,10 +1,10 @@
 목차
 =
-- 회로 연결
-- 코드 입력
--
+- 실습 준비
 - 디지털 출력
-
+- 아날로그 출력
+- 디지털 입력   
+- 아날로그 입력
 
 <br>
 <br>
@@ -16,8 +16,8 @@ LED 모듈을 켜고 끄는 활동이다.
 
 <br>
 
-![슬라이드1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bcd30613-aca5-45fd-9da1-edc8e44c1cdc)
-![슬라이드2](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e3c3b2b5-4b01-4345-80a6-5f6a0f0bae49)   
+![슬라이드1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f6030b1f-3c83-4200-9250-151f78316321)
+![슬라이드2](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/383e1183-6760-4aff-95f7-c91b12211636)   
 디지털 출력을 위한 준비물 및 회로 연결은 이러하고,     
 예제를 실행시키기 위한 코드는 다음과 같다.
 
@@ -46,3 +46,137 @@ void loop() {
 <br>
 
 ![20240321_111505_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b9593f59-788a-4ec9-8ecf-7300a7ec722c)
+
+<br>
+<br>
+
+아날로그 출력
+=
+아날로그 출력 예제는 ESP32에서 아날로그 출력을 사용해   
+LED 모듈을 켜고 끄는 활동이다.
+
+<br>
+
+아날로그 출력을 위한 준비물 및 회로 연결은 디지털 출력과 동일하고,     
+예제를 실행시키기 위한 코드는 다음과 같다.   
+
+<br>
+
+```
+const int ledPin = 4;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  // LED 밝기 증가
+  for (int i = 0; i <= 255; i++) {
+    analogWrite(ledPin, i);
+    delay(15);
+  }
+
+  // LED 밝기 감소
+    for (int i = 255; i >= 0; i--) {
+    analogWrite(ledPin, i);
+    delay(15);
+  }
+  
+}
+```
+이에 대한 실행 결과는 아래와 같다  
+
+<br>
+
+![20240321_112320_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2e1e0f26-6ff5-43ef-9db6-e51561e9db5e)
+
+<br>
+<br>
+
+디지털 입력
+=
+디지털 입력 예제는 ESP32에서 디지털 입력을 받아      
+LED 모듈을 켜고 끄는 활동이다.
+
+<br>
+
+![슬라이드3](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8704e078-9513-42af-bd50-8a9bf0a14cb8)
+![슬라이드4](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f988bc4f-29aa-4663-aefe-1edf1303eacf)   
+디지털 입력을 위한 준비물 및 회로 연결은 이러하고,     
+예제를 실행시키기 위한 코드는 다음과 같다.
+
+<br>
+
+```
+const int buttonPin = 33; // buttonPint 번호 설정
+const int ledPin = 4; // ledPin 번호 설정
+int buttonState = 0; // button 상태 확인을 위한 변수
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  
+  // button 상태 확인
+  buttonState = digitalRead(buttonPin);
+
+  if (buttonState == LOW) { // LOW, 버튼이 눌림
+    digitalWrite(ledPin, HIGH); // LED 켜짐
+  } else {
+    digitalWrite(ledPin, LOW); // LED 꺼짐
+  }
+
+}
+```   
+이에 대한 실행 결과는 아래와 같다  
+
+<br>
+
+![20240321_113953_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bd60db70-65ad-48fe-b7ae-cf2cc5ea354f)
+
+<br>
+<br>
+
+아날로그 입력
+=
+아날로그 입력 예제는 ESP32에서 아날로그 입력을 받아      
+LED 모듈의 밝기를 조절하는 활동이다.   
+
+<br>
+
+![슬라이드5](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/1d5866fa-0740-45ae-98e5-3c9116250bb9)
+![슬라이드6](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/389d2e06-0eb2-4ab0-af69-5a900c7c6523)     
+아날로그 입력을 위한 준비물 및 회로 연결은 이러하고,     
+예제를 실행시키기 위한 코드는 다음과 같다.   
+
+<br>
+
+```
+const int potPin = 34;
+const int ledPin = 4;
+int potValue = 0; // 가변저항 값 확인을 위한 변수
+
+void setup() {
+  pinMode(potPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  // 가변저항 값 확인
+  potValue = analogRead(potPin);
+
+  analogWrite(ledPin, map(potValue, 0, 4095, 0, 255));
+  delay(500);
+
+}
+```   
+이에 대한 실행 결과는 아래와 같다  
+
+<br>
+
+![20240321_115050_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2d6f0ffe-7182-45d5-9fa0-3640dc3dcf14)
+
