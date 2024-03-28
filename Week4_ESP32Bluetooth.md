@@ -60,6 +60,28 @@ void loop() {
 
 코드를 실행하고 스마트폰의 블루투스 설정에 들어가면   
 ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등록시켜주면 된다.   
+![1711602445170_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/398a4b9d-a183-4a8b-9744-1de22c7a6676)
+![1711602449809_2](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b2b94a95-a193-441e-8f66-2bc8768be6d5)
+![1711602453341_3](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2bf41692-f8ba-41d1-ac9c-dca1b8fba161)   
+
+<br>
+
+이후 Serial Bluetooth terminal 앱을 설치하는데,   
+해당 앱은 스마트폰의 통신 송수신을 돕는다.
+![Screenshot_20240328_131833_Google Play Store](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/def2148e-76a3-4513-85ff-46b9da4e67c0)   
+
+<br>
+
+앱을 설치한 뒤, 다음과 같은 설정이 필요하다.   
+![1711604392027](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8af6b208-7e86-4c1c-b380-1f7800f88300)   
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+![스크린샷 2024-03-28 132206_s1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d3b6b78d-c585-4210-9b29-a8453ec40407)
+![1711604951796_r1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/47a41219-c5d6-43a0-b5fa-bd0551694f6b)   
+![1711604951871_s2](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f57d42ba-1141-45a9-9eb4-a6f3041ba9d7)
+![스크린샷 2024-03-28 132352_r2](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/4c477bfe-227d-4031-859c-f6f3c75c4565)   
 
 <br>
 <br>
