@@ -23,7 +23,43 @@ ESP32는 이와 같은 블루투스 통신을 지원하는데,
 -
 예제를 실행시키기 위한 코드는 다음과 같다.   
 ```
+#include "BluetoothSerial.h"
+
+const char *pin = "1234";
+
+String device_name = "ESP32-BT-JUSTICE"; 
+// 기기 이름, 자율적으로 설정 가능
+
+BluetoothSerial SerialBT;
+
+
+void setup() {
+
+  Serial.begin(115200); 
+  // Serial.begin(전송 속도); 
+  SerialBT.begin("ESP32-BT-JUSTICE"); 
+  // SerialBT.begin(앞서 작성한 기기 이름)
+
+}
+
+void loop() {
+
+  if (Serial.available()) {
+    SerialBT.write(Serial.read());
+
+  }
+
+  if (SerialBT.available()) {
+    Serial.write(SerialBT.read());
+  }
+
+  delay(20);
+}
 ```
+<br>
+
+코드를 실행하고 스마트폰의 블루투스 설정에 들어가면   
+ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등록시켜주면 된다.   
 
 <br>
 <br>
