@@ -93,5 +93,7 @@ RGB LED 모듈의 색상을 변경하는 활동이다.
 
 <br>
 
+![export202403281526134696](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/4dd0fe4a-7ff6-4801-8883-27c0b0aa6374)
+![스크린샷 2024-03-28 152127](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/46f816a6-9fe7-47f7-b55c-47bf3505cc2a)   
 예제를 위한 준비물 및 회로 연결은 이러하고,   
 작성해야 할 실행 코드는 다음과 같다.   
