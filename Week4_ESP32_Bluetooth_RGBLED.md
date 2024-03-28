@@ -97,3 +97,42 @@ RGB LED 모듈의 색상을 변경하는 활동이다.
 ![스크린샷 2024-03-28 152127](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/46f816a6-9fe7-47f7-b55c-47bf3505cc2a)   
 예제를 위한 준비물 및 회로 연결은 이러하고,   
 작성해야 할 실행 코드는 다음과 같다.   
+
+<br>
+
+```
+#define RED_PIN 4
+#define GREEN_PIN 15
+#define BLUE_PIN 2
+
+void setup() {
+
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+
+  // HIGH, LED 꺼짐
+  digitalWrite(RED_PIN, HIGH);
+  digitalWrite(GREEN_PIN, HIGH);
+  digitalWrite(BLUE_PIN, HIGH);
+
+}
+
+void loop() {
+
+  // 빨강(255, 0, 0)
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+
+  // 0 - 색상 켜짐
+  // 255 - 색상 꺼짐
+  
+}
+```
+이에 대한 실행 결과는 아래와 같다.
+
+<br>
+
+![Picsart_24-03-28_16-14-25-261](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ad2a01a8-ecf8-49f7-87d8-8a38486bfa3b)
