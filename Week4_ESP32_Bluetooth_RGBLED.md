@@ -19,6 +19,7 @@ Bluetooth
 
 <br>
 
+
 **BLE**는 클래식 블루투스에 비해 저전력으로   
 낮은 전송속도와 짧은 연결 범위를 가지고 있다.   
 반면, 상대적으로 높은 전력을 소비하는 **클래식 블루투스**는   
@@ -26,6 +27,10 @@ Bluetooth
 
 <br>
 
+![Bluetooth_Technology_Overview_Graphic](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/3bb7f56b-a2f2-475e-938a-4c7778057cda)   
+출처 - <https://www.bluetooth.com/ko-kr/learn-about-bluetooth/tech-overview/>   
+
+<br>
 
 ESP32는 이와 같은 블루투스 통신을 지원하는데,   
 해당 예제에서는 블루투스 클래식 방식으로 스마트폰과 통신해 볼 것이다.  
