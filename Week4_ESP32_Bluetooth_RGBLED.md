@@ -80,8 +80,8 @@ ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등�
 
 <br>
 
-이후 Serial Bluetooth terminal 앱을 설치하는데,   
-해당 앱은 스마트폰의 통신 송수신을 돕는다.
+이후 Serial Bluetooth terminal 앱을 설치하는데,      
+해당 앱은 스마트폰의 통신 송수신을 돕는다.   
 ![Screenshot_20240328_131833_Google Play Store](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/def2148e-76a3-4513-85ff-46b9da4e67c0)   
 
 <br>
