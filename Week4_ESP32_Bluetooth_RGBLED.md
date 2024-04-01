@@ -5,6 +5,8 @@
   - 예제
 
 - RGB LED
+  - 예제
+  - 응용
 
 <br>
 <br>
@@ -107,6 +109,8 @@ ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등�
 
 RGB LED
 =
+예제
+-
 RGB LED 예제는 ESP32에서    
 RGB LED 모듈의 색상을 변경하는 활동이다.   
 
@@ -166,4 +170,58 @@ void loop() {
 <br>
 
 이에 대한 실행 결과는 아래와 같다.   
-![Picsart_24-03-28_16-14-25-261](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ad2a01a8-ecf8-49f7-87d8-8a38486bfa3b)
+![Picsart_24-03-28_16-14-25-261](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ad2a01a8-ecf8-49f7-87d8-8a38486bfa3b)   
+
+<br>
+<br>
+
+응용
+-
+위와 같은 예제는 2차원 배열을 활용하여   
+다양한 색상을 표현하도록 응용할 수 있다.   
+해당 응용 예제에서는 무지개를 표현하고자 했는데,   
+실행 코드는 다음과 같다.   
+```
+#define RED_PIN 4
+#define GREEN_PIN 15
+#define BLUE_PIN 2
+int color[7][3] = {
+  {0, 255, 255}, // 빨
+  {0, 100, 255}, // 주
+  {0, 0, 255}, // 노
+  {255, 0, 255}, // 초
+  {255, 0, 0}, // 파
+  {255, 255, 50}, // 남
+  {150, 255, 0} // 보
+};
+
+void setup() {
+
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+
+  // HIGH, LED 꺼짐
+  digitalWrite(RED_PIN, HIGH);
+  digitalWrite(GREEN_PIN, HIGH);
+  digitalWrite(BLUE_PIN, HIGH);
+
+}
+
+void loop() {
+
+  for (int i = 0; i < 7; i++)
+  {
+    analogWrite(RED_PIN, color[i][0]);
+    analogWrite(GREEN_PIN, color[i][1]);
+    analogWrite(BLUE_PIN, color[i][2]);
+    delay(1000);
+  }
+  
+}
+```
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+![20240331_094524_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/23af31be-96a2-432b-a0b9-c2e3d85cc0c9)   
