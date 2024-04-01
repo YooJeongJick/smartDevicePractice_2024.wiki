@@ -98,6 +98,21 @@ ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등�
 
 <br>
 
+예제 실행 시, 스마트폰으로 문자를 송신하기 위해선   
+컴퓨터에 Serial Monitor 창을 추가시켜야 한다.   
+창을 추가시키는 방법은 다음과 같다.   
+![스크린샷 2024-03-31 095638](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/59a6841c-0880-4a28-bac2-6700434c5911)   
+
+
+<br>
+
+또한 원활한 통수신을 위해선 전송 속도를 맞춰야 하는데,   
+앞선 코드에서 전송 속도를 115200으로 설정했으니 이에 맞추면 된다.   
+전송 속도를 설정하는 방법은 다음과 같다.   
+![스크린샷 2024-03-31 095659](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b4a6d14e-6141-40d3-bf1b-31fea0ef6b86)   
+
+<br>
+
 이에 대한 실행 결과는 아래와 같다.   
 ![스크린샷 2024-03-28 132206_s1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d3b6b78d-c585-4210-9b29-a8453ec40407)
 ![1711604951796_r1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/47a41219-c5d6-43a0-b5fa-bd0551694f6b)   
