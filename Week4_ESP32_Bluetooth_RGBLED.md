@@ -357,3 +357,16 @@ void loop() {
 ```
 
 <br>
+
+예재 실행 결과를 확인하기 위해선   
+nRF Connect for Mobile 앱을 설치해야 한다.   
+
+<br>
+
+앱을 통한 실행 결과 확인은 다음과 같다.   
+![Picsart_24-04-02_21-29-41-142](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/3d3ef03d-148d-4f0b-aa40-f21f9f476dd3)   
+![Picsart_24-04-02_21-32-21-225](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e6b3bc58-5c7c-4f39-a753-2e62a6c9d9aa)   
+
+
+
+
