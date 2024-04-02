@@ -366,7 +366,7 @@ nRF Connect for Mobile 앱을 설치해야 한다.
 앱을 통한 실행 결과 확인은 다음과 같다.   
 ![Picsart_24-04-02_21-29-41-142](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/3d3ef03d-148d-4f0b-aa40-f21f9f476dd3)   
 ![Picsart_24-04-02_21-32-21-225](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e6b3bc58-5c7c-4f39-a753-2e62a6c9d9aa)   
-
+![20240402_212319_1](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f120a9d1-8db9-4c9b-bef1-f82ebda15225)
 
 
 
