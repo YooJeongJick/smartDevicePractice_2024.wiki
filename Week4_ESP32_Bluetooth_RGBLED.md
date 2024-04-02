@@ -359,7 +359,8 @@ void loop() {
 <br>
 
 예재 실행 결과를 확인하기 위해선   
-nRF Connect for Mobile 앱을 설치해야 한다.   
+nRF Connect for Mobile 앱을 설치해야 한다.  
+![Screenshot_20240402_183633_Google Play Store](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/9b09e51e-ca9b-4bf3-bc51-5bcbe8493009)    
 
 <br>
 
