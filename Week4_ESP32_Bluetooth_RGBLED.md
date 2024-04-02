@@ -96,7 +96,7 @@ ESP32 기기가 추가된 것을 볼 수 있는데, 이를 다음과 같이 등�
 <br>
 
 앱을 설치한 뒤, 다음과 같은 설정이 필요하다.   
-![1711604392027](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8af6b208-7e86-4c1c-b380-1f7800f88300)   
+![Picsart_24-03-28_14-39-10-025](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e53cb6e5-a010-4644-90b4-c52fb53ef4f0)   
 
 <br>
 
