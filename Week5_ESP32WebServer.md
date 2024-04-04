@@ -71,4 +71,22 @@ const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니�
 
 <br>
 
-해당 예제에서는 모바일 핫스팟을 통해 인터넷을 설정하였다.
+해당 예제에서는 모바일 핫스팟을 통해 인터넷을 설정하였다.   
+![Screenshot_20240404_111406_Settings](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/78abf637-6c39-4e1f-b03b-b12497d2c496)   
+
+<br>
+
+예제 실행 시, ESP32에 할당된 IP 주소를 확인하기 위해선   
+컴퓨터에 Serial Monitor 창을 추가시켜야 한다.   
+창을 추가시키는 방법은 다음과 같다.   
+![스크린샷 2024-04-04 110914](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/998103d5-d5db-4ef1-a292-cb2b4d644f63)   
+
+<br>
+
+이에 대한 실행 결과는 위와 같은데,    
+제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.    
+해당 예제에서는 모바일 크롬을 사용하였다.   
+![스크린샷 2024-04-04 113203](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/995ac606-c80f-466b-9d28-fe8d4abdeaa2)   
+![Screenshot_20240404_111455_Chrome](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8943f315-706a-4cdc-aad1-568bd1e6134a)   
+
+
