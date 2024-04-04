@@ -69,4 +69,6 @@ const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니�
 여기서 SSID는 서비스 세트 식별자로 (Service Set Identifier)의 약자이다.   
 즉, Wife SSID는 와이파이의 이름을 의미한다.   
 
+<br>
+
 해당 예제에서는 모바일 핫스팟을 통해 인터넷을 설정하였다.
