@@ -172,10 +172,6 @@ const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니�
 
 예제의 메시지는 HTML 문법을 활용하여   
 속성을 변경시킬 수 있다.   
-
-<br>
-<br>
-
 ```
 #include <WiFi.h>        // WiFi 라이브러리를 포함합니다.
 #include <WebServer.h>   // WebServer 라이브러리를 포함합니다.
