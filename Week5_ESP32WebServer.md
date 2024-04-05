@@ -7,6 +7,10 @@
   - HTTP
 
 - 예제
+  - 기본
+  - 폰트 변경
+  - 색 변경
+  - 크기 변경
 
 <br>
 <br>
@@ -170,45 +174,6 @@ const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니�
 속성을 변경시킬 수 있다.   
 
 <br>
-
-속성 변경에 따른 handleRoot() 함수는 다음과 같다.   
-
-<br>
-
-<기본>   
-```
-void handleRoot() {
-  server.send(200, "text/html", "<p>Hello from ESP32!</p>");   
-}
-```
-
-<br>
-
-<폰트 변경>   
-```
-void handleRoot() {
-  server.send(200, "text/html", "<p style="font-family: serif">Hello from ESP32!</p>");   
-}
-```
-
-<br>
-
-<색 변경>   
-```
-void handleRoot() {
-  server.send(200, "text/html", "<p style="color: blue">Hello from ESP32!</p>");   
-}
-```
-
-<br>
-
-<크기 변경>   
-```
-void handleRoot() {
-  server.send(200, "text/html", "<p style="font-size: 200%">Hello from ESP32!</p>");   
-}
-```
-
 <br>
 
 ```
@@ -259,9 +224,51 @@ void loop() {
   server.handleClient();                         // 클라이언트의 요청을 처리합니다.
 }
 ```
+![Screenshot_20240404_153949_Chrome](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f62b66a0-3439-45cb-bf4d-93c641ddb160)   
 
 <br>
 
-![Screenshot_20240404_153949_Chrome](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f62b66a0-3439-45cb-bf4d-93c641ddb160)   
+속성 변경에 따른 handleRoot() 함수는 다음과 같다.   
+
+<br>
+
+기본
+-   
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p>Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+폰트 변경
+-
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="font-family: serif">Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+색 변경   
+-
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="color: blue">Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+크기 변경
+-
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="font-size: 200%">Hello from ESP32!</p>");   
+}
+```
+
 
 
