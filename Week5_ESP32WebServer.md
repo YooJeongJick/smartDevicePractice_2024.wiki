@@ -52,7 +52,7 @@ HTML은 (Hypertext Markup Language)의 약자이다.
 해당 강의는 <strong>스마트디바이스실습</strong> 입니다.
 ```
 아래와 같이 나타나는데,   
-//
+![스크린샷 2024-04-05 124256](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d4226bbe-e125-41c1-af58-e4fd29049723)   
 
 strong 태그가 콘텐츠가 강조된 상태를 설명함을 알 수 있다.   
 앞선 예시에서 보이듯, 태그는 <시작태그>콘텐츠<끝태그> 형식으로 구성된다.   
