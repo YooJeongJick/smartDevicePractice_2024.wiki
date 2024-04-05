@@ -187,5 +187,6 @@ void loop() {
 
 <br>
 
+![Screenshot_20240404_153949_Chrome](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f62b66a0-3439-45cb-bf4d-93c641ddb160)   
 
 
