@@ -89,4 +89,103 @@ const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니�
 ![스크린샷 2024-04-04 113203](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/995ac606-c80f-466b-9d28-fe8d4abdeaa2)   
 ![Screenshot_20240404_111455_Chrome](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/8943f315-706a-4cdc-aad1-568bd1e6134a)   
 
+<br>
+
+예제의 메시지는 HTML 문법을 활용하여   
+속성을 변경시킬 수 있다.   
+
+<br>
+
+속성 변경에 따른 handleRoot() 함수는 다음과 같다.   
+
+<br>
+
+<기본>   
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p>Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+<폰트 변경>   
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="font-family: serif">Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+<색 변경>   
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="color: blue">Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+<크기 변경>   
+```
+void handleRoot() {
+  server.send(200, "text/html", "<p style="font-size: 200%">Hello from ESP32!</p>");   
+}
+```
+
+<br>
+
+```
+#include <WiFi.h>        // WiFi 라이브러리를 포함합니다.
+#include <WebServer.h>   // WebServer 라이브러리를 포함합니다.
+
+const char* ssid = "WEBSERVER";             // 연결할 Wi-Fi의 SSID를 입력합니다.
+const char* password = "20240403";     // Wi-Fi의 비밀번호를 입력합니다.
+const char index_html[] PROGMEM = R"rawliteral(
+<p>Hello from ESP32!</p> <!--기본-->
+<p style="font-family: serif">Hello from ESP32!</p> <!--폰트 변경-->
+<p style="color: blue">Hello from ESP32!</p> <!--색 변경-->
+<p style="font-size: 200%">Hello from ESP32!</p> <!--크기 변경-->
+)rawliteral";
+
+WebServer server(80);                          // 포트 번호 80을 사용하여 WebServer 객체를 생성합니다.
+
+void handleRoot() {
+  server.send(200, "text/html", index_html);   
+}
+
+void setup() {
+  Serial.begin(115200);                         // 시리얼 통신을 초기화합니다.
+
+  WiFi.begin(ssid, password);                    // Wi-Fi에 연결합니다.
+  Serial.println("Connected to WiFi");           
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.print(".");
+  }
+
+  server.on("/", handleRoot);                    // "/" 경로에 대한 요청을 handleRoot() 함수로 처리합니다.
+
+  while (WiFi.status() != WL_CONNECTED) {        // Wi-Fi 연결이 완료될 때까지 대기합니다.
+      delay(500);
+      Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected.");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());                // Wi-Fi의 로컬 IP 주소를 출력합니다.
+
+  server.begin();                                // 서버를 시작합니다.
+}
+
+void loop() {
+  server.handleClient();                         // 클라이언트의 요청을 처리합니다.
+}
+```
+
+<br>
+
+
 
