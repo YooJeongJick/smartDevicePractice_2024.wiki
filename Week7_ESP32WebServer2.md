@@ -157,9 +157,30 @@ void loop() {
 <br>
 
 지난 예제와 마찬가지로, 인터넷 설정이 필수적인데   
-해당 예제의 인터넷 설정은 이전과 동일하다   
+해당 예제의 인터넷 설정은 이전과 동일하다.    
 [Week5_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week5_ESP32WebServer1) (예제 > 기본)      
 ```
 const char* ssid = "WEBSERVER";
 const char* password = "20240403";
 ```
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.    
+![N스크린샷 2024-04-17 151319](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/9ac98841-a961-4b6f-849e-504706cdd9de)         
+
+<br>
+
+앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.      
+해당 예제에서는 크롬을 사용하였다.      
+![NKakaoTalk_20240418_142515655](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/7caaa02c-ea79-4bae-a3da-84d310cf5dc4)   
+![NKakaoTalk_20240418_142515655_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/1747df6e-cbc9-4318-ba5f-18d0b0b140ac)   
+결과를 통해 알 수 있듯,  내장 LED의 상태에 따라 URL의 내용이 달라진다.
+
+<br>
+
+만약, 해당 예제 실행 시 오류가 발생한다면   
+ESP32 버전을 다음과 같이 변경하여 해결할 수 있다.    
+![N스크린샷 2024-04-18 111350](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/6b86e9a9-4793-47ec-b487-183c74bbe3d6)      
+
+
