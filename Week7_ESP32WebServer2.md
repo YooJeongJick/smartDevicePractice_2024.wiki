@@ -39,7 +39,6 @@ LED 예제는 ESP32의 내장 LED를 제어하는
 #include <AsyncTCP.h>
 #include <ESPAsyncWebSrv.h>
 
-// Replace with your network credentials
 const char* ssid = "WEBSERVER";
 const char* password = "20240403";
 
@@ -197,4 +196,238 @@ ESP32 버전을 다음과 같이 변경하여 해결할 수 있다.
 ![NKakaoTalk_20240418_150343592](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/fac0ca51-7cdf-445f-932c-9ec71e2d00ef)
 ![N스크린샷 2024-04-18 111701](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/db43bada-5fc9-4352-8997-81ecb7b2c0cc)   
 온습도 예제를 위한 준비물 및 회로 연결은 이러하고,   
-실행에 앞서, ESPAsyncWebSrv 라이브러리를 설치한다.   
+실행에 앞서, DHT sensor library by Adafruit 라이브러리를 설치한다.   
+
+<br>
+
+![스크린샷 2024-04-18 112020](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/53421f5a-a4ae-4a49-a6e1-827b16cf64c4)   
+본격적으로 예제를 실행시키기 전에,   
+DH11 모듈의 작동 확인을 위해 다음 코드를 작성한다.   
+
+<br>
+
+```
+#include <DHT.h>
+
+#define DHTPIN 18          // DHT11 센서에 연결된 핀 번호
+#define DHTTYPE DHT11     // DHT 센서 유형
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);  // 2초마다 센서 값을 읽습니다.
+
+  // 온도 및 습도 값 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  // 센서 값 출력
+  Serial.print("온도: ");
+  Serial.print(temperature);
+  Serial.print(" °C, 습도: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+}
+```
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.
+![스크린샷 2024-04-18 112217](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/59279a18-16bc-4382-8178-eac5f62b04b9)      
+
+<br>
+
+앞선 내용을 기반으로, 예제를 실행시키기 위한 코드는 다음과 같다.   
+```
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebSrv.h>
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+
+const char* ssid = "WEBSERVER";
+const char* password = "20240403";
+
+#define DHTPIN 18     // DHT 센서에 연결된 디지털 핀
+#define DHTTYPE DHT11    
+
+// 온습도 센서 객체 생성
+DHT dht(DHTPIN, DHTTYPE);
+
+// 80번 포트에서 AsyncWebServer 객체 생성
+AsyncWebServer server(80);
+
+// DHT 온도 읽기 함수
+String readDHTTemperature() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  // 기본값으로 섭씨로 온도 읽기
+  float t = dht.readTemperature();
+  // 화씨로 온도 읽으려면 매개 변수를 true로 설정
+  //float t = dht.readTemperature(true);
+  // 읽기 실패 시 조기에 종료하고 다시 시도합니다.
+  if (isnan(t)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(t);
+    return String(t);
+  }
+}
+
+// DHT 습도 읽기 함수
+String readDHTHumidity() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  float h = dht.readHumidity();
+  if (isnan(h)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(h);
+    return String(h);
+  }
+}
+
+// 인덱스 HTML 페이지
+const char index_html[] PROGMEM = R"rawliteral(
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" 
+    href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" 
+    integrity=
+    "sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" 
+    crossorigin="anonymous">
+  <style>
+    html {
+      font-family: Arial;
+      display: inline-block;
+      margin: 0px auto;
+      text-align: center;
+    }
+    h2 { font-size: 3.0rem; }
+    p { font-size: 3.0rem; }
+    .units { font-size: 1.2rem; }
+    .dht-labels {
+      font-size: 1.5rem;
+      vertical-align: middle;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>ESP32 DHT Server</h2>
+  <p>
+    <i class="fas fa-thermometer-half" style="color:#059e8a;"></i>
+    <span class="dht-labels">온도</span>
+    <span id="temperature">%TEMPERATURE%</span>
+    <sup class="units">&deg;C</sup>
+  </p>
+  <p>
+    <i class="fas fa-tint" style="color:#00add6;"></i>
+    <span class="dht-labels">습도</span>
+    <span id="humidity">%HUMIDITY%</span>
+    <sup class="units">&percnt;</sup>
+  </p>
+</body>
+<script>
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/temperature" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 온도 값을 업데이트합니다.
+      document.getElementById("temperature").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/temperature", true);
+  xhttp.send();
+}, 2000); // 2초 간격으로 업데이트합니다.
+
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/humidity" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 습도 값을 업데이트합니다.
+      document.getElementById("humidity").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/humidity", true);
+  xhttp.send();
+}, 2000); //2초 간격으로 업데이트합니다.
+</script>
+</html>
+)rawliteral";
+
+// 플레이스홀더를 DHT 값으로 대체하는 함수
+String processor(const String& var){
+  if(var == "TEMPERATURE"){
+    return readDHTTemperature();
+  }
+  else if(var == "HUMIDITY"){
+    return readDHTHumidity();
+  }
+    return String();
+}
+
+void setup(){
+  // 디버깅용 시리얼 포트 설정
+  Serial.begin(115200);
+
+  dht.begin();
+
+  // Wi-Fi 연결
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Wi-Fi에 연결 중...");
+}
+
+// ESP32 로컬 IP 주소 출력
+Serial.println(WiFi.localIP());
+
+// 루트(/) 웹 페이지 라우팅
+server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/html", index_html, processor);
+});
+
+// "/temperature" 엔드포인트에 대한 GET 요청 처리
+server.on("/temperature", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTTemperature().c_str());
+});
+
+// "/humidity" 엔드포인트에 대한 GET 요청 처리
+server.on("/humidity", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTHumidity().c_str());
+});
+
+// 서버 시작
+server.begin();
+}
+
+void loop(){
+
+}
+```
+<br>
+
+앞선 예제와 마찬가지로, 인터넷 설정이 필수적인데   
+해당 예제의 인터넷 설정 역시 동일하다.   
+```
+const char* ssid = "WEBSERVER";
+const char* password = "20240403";
+```
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+![N스크린샷 2024-04-18 114339](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/69d931f8-f7fa-409a-bc54-91c65f3649c1)   
