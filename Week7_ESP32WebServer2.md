@@ -28,6 +28,10 @@ LED 예제는 ESP32의 내장 LED를 제어하는
 <br>
 
 실행에 앞서, ESPAsyncWebSrv 라이브러리를 설치한다.   
+![N스크린샷 2024-04-18 111331](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e2d82f4a-5ee7-40ae-931d-7cdae82b0aa0)   
+
+<br>
+    
 예제를 실행시키기 위한 코드는 다음과 같다.   
 ```
 // Import required libraries
