@@ -183,4 +183,15 @@ const char* password = "20240403";
 ESP32 버전을 다음과 같이 변경하여 해결할 수 있다.    
 ![N스크린샷 2024-04-18 111350](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/6b86e9a9-4793-47ec-b487-183c74bbe3d6)      
 
+<br>
+<br>
 
+온습도
+-
+온습도 예제는 DH11 모듈의 데이터를  
+웹페이지로 구현하는 활동이다.   
+> DH11 모듈은 온도와 습도를 측정하기 위해 사용되는 디지털 센서이다.   
+
+
+온습도 예제를 위한 준비물 및 회로 연결은 이러하고,   
+실행에 앞서, ESPAsyncWebSrv 라이브러리를 설치한다.   
