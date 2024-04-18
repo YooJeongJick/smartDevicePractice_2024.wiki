@@ -192,6 +192,9 @@ ESP32 버전을 다음과 같이 변경하여 해결할 수 있다.
 웹페이지로 구현하는 활동이다.   
 > DH11 모듈은 온도와 습도를 측정하기 위해 사용되는 디지털 센서이다.   
 
+<br>
 
+![NKakaoTalk_20240418_150343592](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/fac0ca51-7cdf-445f-932c-9ec71e2d00ef)
+![N스크린샷 2024-04-18 111701](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/db43bada-5fc9-4352-8997-81ecb7b2c0cc)   
 온습도 예제를 위한 준비물 및 회로 연결은 이러하고,   
 실행에 앞서, ESPAsyncWebSrv 라이브러리를 설치한다.   
