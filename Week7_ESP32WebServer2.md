@@ -237,12 +237,12 @@ void loop() {
 
 <br>
 
-이에 대한 실행 결과는 아래와 같다.
-![스크린샷 2024-04-18 112217](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/59279a18-16bc-4382-8178-eac5f62b04b9)      
+이에 대한 실행 결과는 아래와 같다.   
+![스크린샷 2024-04-18 112217](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/59279a18-16bc-4382-8178-eac5f62b04b9)         
 
 <br>
 
-앞선 내용을 기반으로, 예제를 실행시키기 위한 코드는 다음과 같다.   
+앞선 내용을 기반으로, 예제를 실행시키기 위한 코드는 다음과 같다.      
 ```
 #include <WiFi.h>
 #include <AsyncTCP.h>
@@ -429,5 +429,5 @@ const char* password = "20240403";
 
 <br>
 
-이에 대한 실행 결과는 아래와 같다.   
+이에 대한 실행 결과는 아래와 같다.      
 ![N스크린샷 2024-04-18 114339](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/69d931f8-f7fa-409a-bc54-91c65f3649c1)   
