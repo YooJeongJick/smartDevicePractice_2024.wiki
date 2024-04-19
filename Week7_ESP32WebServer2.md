@@ -9,7 +9,8 @@
   - 포트 포워딩
 
 - 예제
-  - LED
+  - LED1
+  - LED2
   - 온습도
 
 <br>
@@ -120,9 +121,9 @@ IP 주소 부족 문제를 해결할 수 있다.
 
 <br>
 
-LED
+LED1
 -
-LED 예제는 ESP32의 내장 LED를 제어하는   
+LED1 예제는 ESP32의 내장 LED를 제어하는   
 웹페이지를 구현하는 활동이다.   
 
 <br>
@@ -281,6 +282,106 @@ const char* password = "20240403";
 만약, 해당 예제 실행 시 오류가 발생한다면   
 ESP32 버전을 다음과 같이 변경하여 해결할 수 있다.    
 ![N스크린샷 2024-04-18 111350](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/6b86e9a9-4793-47ec-b487-183c74bbe3d6)      
+
+<br>
+<br>
+
+LED2
+-
+LED2 예제는 앞선 LED1 예제와 마찬가지로,      
+ESP32의 내장 LED를 제어하는 웹페이지를 구현하는 활동이다.       
+text/html 대상이었던 지난 예제들과는 달리 text/plain 대상인 것이 특징이다.   
+
+<br>
+
+실행에 앞서, ESPAsyncWebServer 라이브러리를 설치한다.   
+![N스크린샷 2024-04-19 220427](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/935e4e82-ddab-4d04-aa45-62227c12d6ce)   
+
+<br>
+
+예제를 실행시키기 위한 코드는 다음과 같다.
+```
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebServer.h>
+
+const char* ssid = "WEBSERVER";          // WiFi 네트워크 이름
+const char* password = "20240403";  // WiFi 비밀번호
+
+String output2State = "off";  // GPIO 핀의 초기 상태
+const int output2 = 2;        // GPIO 핀 번호
+
+AsyncWebServer server(80);    // 서버 포트 설정
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(output2, OUTPUT);   // GPIO 핀을 출력으로 설정
+  digitalWrite(output2, LOW); // 초기 상태를 LOW로 설정
+
+  // WiFi에 연결
+  WiFi.begin(ssid, password);
+  Serial.print("WiFi 연결 중");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.print("연결된 WiFi 네트워크: ");
+  Serial.println(WiFi.SSID());
+  Serial.print("IP 주소: ");
+  Serial.println(WiFi.localIP());
+
+  // 루트 경로 설정
+  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request) {
+    String message = "GPIO 2 현재 상태: " + output2State;
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  // GPIO 핀 ON 설정 경로
+  server.on("/2/on", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 ON");
+    output2State = "on";
+    digitalWrite(output2, HIGH);
+    String message = "GPIO 2 변경됨: ON";
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  // GPIO 핀 OFF 설정 경로
+  server.on("/2/off", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 OFF");
+    output2State = "off";
+    digitalWrite(output2, LOW);
+    String message = "GPIO 2 변경됨: OFF";
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  server.begin();  // 웹 서버 시작
+}
+
+void loop() {
+}
+```
+
+<br>
+
+앞선 예제와 마찬가지로, 인터넷 설정이 필수적인데
+해당 예제의 인터넷 설정 역시 동일하다.
+```
+const char* ssid = "WEBSERVER";          // WiFi 네트워크 이름
+const char* password = "20240403";  // WiFi 비밀번호
+```
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+![N스크린샷 2024-04-19 212129](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/552bf3de-8883-4ecd-8f94-089637ef2148)   
+
+<br>
+
+앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.   
+해당 예제에서는 모바일 크롬을 사용하였다.      
+![NKakaoTalk_20240419_214534276_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/c3e0b3bc-82a9-4f0d-b48e-c18d47f6bf0f)   
+![NKakaoTalk_20240419_214534276_04](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/5743a8ad-ecbb-4a9e-91be-88696469817c)   
+![NKakaoTalk_20240419_214534276_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/93850351-ebe9-4984-9ab4-e123f0bc0d9b)   
 
 <br>
 <br>
@@ -520,7 +621,7 @@ void loop(){
 ```
 <br>
 
-앞선 예제와 마찬가지로, 인터넷 설정이 필수적인데   
+앞선 예제들 마찬가지로, 인터넷 설정이 필수적인데   
 해당 예제의 인터넷 설정 역시 동일하다.   
 ```
 const char* ssid = "WEBSERVER";
