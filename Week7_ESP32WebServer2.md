@@ -530,4 +530,10 @@ const char* password = "20240403";
 <br>
 
 이에 대한 실행 결과는 아래와 같다.      
-![N스크린샷 2024-04-18 114339](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/69d931f8-f7fa-409a-bc54-91c65f3649c1)   
+![N스크린샷 2024-04-19 210100](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/5c5e379e-0fbb-447e-9e29-8e81fde7cec8)
+
+<br>
+
+앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.   
+해당 예제에서는 모바일 크롬을 사용하였다.   
+![NKakaoTalk_20240419_214534276_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/3253e5e8-a034-446e-9b5b-a05106b9d3ba)   
