@@ -271,9 +271,9 @@ const char* password = "20240403";
 <br>
 
 앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.      
-해당 예제에서는 크롬을 사용하였다.      
-![NKakaoTalk_20240418_142515655](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/7caaa02c-ea79-4bae-a3da-84d310cf5dc4)   
-![NKakaoTalk_20240418_142515655_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/1747df6e-cbc9-4318-ba5f-18d0b0b140ac)   
+해당 예제에서는 모바일 크롬을 사용하였다.   
+![NKakaoTalk_20240419_214534276](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/4b3e1946-c8e0-4412-8c5a-66c2128b6ad1)   
+![NKakaoTalk_20240419_214534276_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/7f14bc5c-0705-40b4-85fb-b0c0046e296b)   
 결과를 통해 알 수 있듯,  내장 LED의 상태에 따라 URL의 내용이 달라진다.
 
 <br>
