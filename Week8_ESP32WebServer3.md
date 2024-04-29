@@ -159,5 +159,6 @@ const char* password = "20240403";
 
 <br>
 
-앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.   
-해당 예제에서는 크롬 브라우저를 사용하였다.
+앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.       
+해당 예제에서는 크롬 브라우저를 사용하였다.   
+![N스크린샷 2024-04-29 190547](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/23f23c5a-81b0-4522-b2b8-37bf9a543af0)
