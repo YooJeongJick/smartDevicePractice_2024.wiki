@@ -54,6 +54,8 @@ IP 주소가 바뀌어도 도메인은 기존 IP 주소와 연결되어 있기 �
 
 <br>
 
+![NKakaoTalk_20240418_150343592](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2e048857-53b7-4d40-bca4-816c3ad58279)
+![N스크린샷 2024-04-18 111701](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/9e54e8f8-4428-4ab1-90ff-bdc397f3884e)   
 온습도 예제를 위한 준비물 및 회로 연결은 이전과 같으며,   
 예제를 실행시키기 위한 코드는 다음과 같다.   
 
