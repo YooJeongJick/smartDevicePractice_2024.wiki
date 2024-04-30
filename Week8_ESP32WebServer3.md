@@ -5,6 +5,7 @@
   - DDNS
 
 - 온습도
+- 포트포워딩
 
 <br>
 <br>
@@ -161,9 +162,15 @@ const char* password = "20240403";
 
 앞서 제공받은 IP를 브라우저 주소 입력창에 작성하면 된다.       
 해당 예제에서는 크롬 브라우저를 사용하였다.   
-![N스크린샷 2024-04-29 190547](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/23f23c5a-81b0-4522-b2b8-37bf9a543af0)   
+![N스크린샷 2024-04-29 190547](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/4792aa67-3c3e-4ca2-9da6-da7b6fe451c1)   
 
 <br>
 
 단, 온습도 변화가 자동으로 적용되었던 지난 예제와는 달리   
 이번 예제는 새로고침을 통해 직접 동기화를 시켜야 한다.   
+
+<br>
+<br>
+
+포트포워딩
+=
