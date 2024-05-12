@@ -238,6 +238,4 @@ Add Broker 내에 Client ID 입력란은
 
 결과는 Messages 창을 통해 확인할 수 있다.   
 ![NKakaoTalk_20240512_161544623_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/14ae0932-81d4-475e-9dff-26b1756c44d0)   
-https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/be7ce729-0bcb-421f-8e00-a0304356b98a
-
-
+https://www.youtube.com/watch?v=3b_JzTb9HUU
