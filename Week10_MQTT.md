@@ -245,9 +245,9 @@ https://www.youtube.com/watch?v=3b_JzTb9HUU
 
 능동부저
 =
-능동부저는 전기 신호를 통해 소리를 발생시키는 부저다.
-해당 예제에서는 능동부저를 ESP32에 연결하고,
-MQTT 프로토콜을 활용해 부저 상태를 변경할 것이다.
+능동부저는 전기 신호를 통해 소리를 발생시키는 부저다.   
+해당 예제에서는 능동부저를 ESP32에 연결하고,   
+MQTT 프로토콜을 활용해 부저 상태를 변경할 것이다.   
 
 <br>
 
@@ -388,3 +388,21 @@ const char* password = "20240403";
 ![KakaoTalk_20240512_170415736_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/96907be5-061a-4118-98b3-c4351e0299da)   
 
 <br>
+
+이후 능동부저의 상태를 변경하기 위해    
+앞서 설치한 앱을 실행하고, 다음 내용을 설정한다.   
+![NKakaoTalk_20240512_170415736](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/fa981adf-33cd-4ad4-824d-2e4a63aa51a6)   
+
+<br>
+
+변경 스위치는 Publisher 창을 통해 생성할 수 있다.   
+![NKakaoTalk_20240512_170415736_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/70c64569-ca69-409e-a9f9-402a1127e3b3)   
+![NKakaoTalk_20240512_170415736_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/70fd5187-60c4-45fc-a38a-c2d638e62087)   
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+https://www.youtube.com/watch?v=VTj8DPcJYSA   
+
+
+
