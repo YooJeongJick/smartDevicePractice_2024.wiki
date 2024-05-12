@@ -222,5 +222,12 @@ const char* password = "20240403";
 
 <br>
 
+이후 결과 확인을 위해 해당 앱을 설치한다.   
+![KakaoTalk_20240512_172309503](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ab4a257b-1faa-4c3e-bec7-40cc81793900)   
+
+<br>
+
+
+
 
 
