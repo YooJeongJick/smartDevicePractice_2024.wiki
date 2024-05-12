@@ -93,9 +93,9 @@ void loop() {
 
 <br>
 
-본격적으로 예제를 실행시키기 전에,   
-PubSubClient by Nick O’Leary 라이브러리를 설치한다.
-![KakaoTalk_20240512_161544623](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ba1249cc-1d95-4ce8-8945-73c4e5019e23)   
+본격적으로 예제를 실행시키기 전에,      
+PubSubClient by Nick O’Leary 라이브러리를 설치한다.   
+![KakaoTalk_20240512_161544623](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ba1249cc-1d95-4ce8-8945-73c4e5019e23)      
 
 <br>
 
@@ -238,7 +238,5 @@ Add Broker 내에 Client ID 입력란은
 
 결과는 Messages 창을 통해 확인할 수 있다.   
 ![NKakaoTalk_20240512_161544623_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/14ae0932-81d4-475e-9dff-26b1756c44d0)   
-   
-
-
+[![smd10Media_1_2](https://img.youtube.com/vi/3b_JzTb9HUU/0.jpg)](https://www.youtube.com/watch?v=3b_JzTb9HUU)
 
