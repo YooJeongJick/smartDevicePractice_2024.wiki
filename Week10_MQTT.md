@@ -227,7 +227,18 @@ const char* password = "20240403";
 
 <br>
 
+설정 내용은 다음과 같은데,   
+Add Broker 내에 Client ID 입력란은   
+실행 결과에 따른 값을 입력하면 된다.   
+![NKakaoTalk_20240512_161544623_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/0dd01dd6-d86c-4f2e-88da-e1d93451bc6f)   
+![NKakaoTalk_20240512_161544623_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/a3041027-3ad7-4efd-bc54-ccd0f656d14e)   
+![NKakaoTalk_20240512_161544623_04](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/d0c4bbd8-5ae2-4275-95e4-1ce110d22457)   
 
+<br> 
+
+결과는 Messages 창을 통해 확인할 수 있다.   
+![NKakaoTalk_20240512_161544623_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/14ae0932-81d4-475e-9dff-26b1756c44d0)   
+   
 
 
 
