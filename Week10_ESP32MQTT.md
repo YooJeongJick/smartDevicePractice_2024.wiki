@@ -384,7 +384,7 @@ const char* password = "20240403";
    
 <br>
 
-이에 대한 실행 결과는 아래와 같다.      
+이에 대한 실행 결과는 아래와 동일하다.      
 ![KakaoTalk_20240512_170415736_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/96907be5-061a-4118-98b3-c4351e0299da)   
 
 <br>
