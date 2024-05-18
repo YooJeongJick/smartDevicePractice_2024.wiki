@@ -222,7 +222,7 @@ Firebase 설정값을 확인하고 적용시키는 방법은 다음과 같다.
 
 이에 대한 실행 결과는 다음과 같으며,   
 Firebase 내에 ledState 값을 변경시킴으로써   
-내장 LED 출력을 조정할 수 있다.      
+내장 LED 출력을 바꿀 수 있다.      
 ![NKakaoTalk_20240518_174520977_04](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/33335ba0-f434-4546-bf9e-e8c1967bba9a)   
 ![NKakaoTalk_20240518_174520977_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e247d9e5-0418-4023-bdf9-cfaafe92514b)   
 
