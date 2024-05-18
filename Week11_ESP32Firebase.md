@@ -55,7 +55,7 @@ Firebase의 장점은 백엔드 부문을 구현한다는 것인데
 <br>
 
 또한, 사용자 부분에서도 추가적인 설정이 필요하다.   
-이는 빌드 → Authentication 창 내에서 가능하며,   
+이는 빌드 > Authentication 창 내에서 가능하며,   
 구체적인 설정 방법은 다음과 같다.     
 ![NKakaoTalk_20240518_171253027_07](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/477fdc44-dd12-4081-b926-b7ad33bbbf4f)   
 ![NKakaoTalk_20240518_171253027_08](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b52192b9-10ea-4a3a-9dd5-97f3c91b35ed)   
