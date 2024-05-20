@@ -638,5 +638,4 @@ CLI는 (Command-Line Interface)의 약자로,
 
 위 화면에서 언급된 Hosting URL을 통해 접속이 가능하며,   
 해당 예제에서는 크롬 브라우저를 사용하여 이를 확인했다.   
-
-
+![N스크린샷 2024-05-18 122950](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b295b0e0-4223-46d3-8ebb-ae7779010c12)   
