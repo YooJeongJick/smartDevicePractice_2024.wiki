@@ -418,3 +418,225 @@ void loop() {
 
 <br>
 
+Firebase 설정값을 확인하고 적용하는 방법은 다음과 같다.   
+![NKakaoTalk_20240518_174520977_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/a2535976-c1d9-4bd1-b09e-74aeaef70e3d)   
+![NKakaoTalk_20240518_174520977_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/99f4a4bf-59ca-41c0-814b-7cbe18b4a07b)   
+![NKakaoTalk_20240518_174520977_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/80788285-2e60-4d26-a188-3cc082d1fd03)   
+```
+#define FIREBASE_HOST "https://esp32-led-24fc9-default-rtdb.firebaseio.com/"
+#define FIREBASE_AUTH "API"
+```
+
+<br>
+
+이에 대한 실행 결과는 아래와 같다.   
+![NKakaoTalk_20240519_194315800](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/aa94894d-c9f5-4492-b9bb-06f5c037e6f1)   
+
+<br>
+
+앞선 실행 결과는 Firebase 앱으로 표현할 수 있는데,   
+이를 위해선 공식 홈페이지 내 앱 등록이 필요하다.   
+등록 방법은 다음과 같다.   
+![NKakaoTalk_20240519_194315800_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/71c4798f-86af-4b76-a788-a4c4d5ad33a2)   
+![NKakaoTalk_20240519_194315800_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/6d9c3a04-2a81-4ccd-8cd0-c7817bc9c3b6)   
+![NKakaoTalk_20240519_202525133](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/e3e84d0e-bd57-4c46-9114-b474237e419e)   
+
+<br>
+
+위에 표시된 firebaseConfig 값을 복사하고, 아래 코드에 적용한다.   
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>ESP 데이터 기록 Firebase 앱</title>
+    <style>
+        #chart_div {
+            width: 1200px;
+            height: 500px;
+        }
+
+        #gauge_div {
+            height: 300px;
+        }
+
+        div {
+            display: table;
+            margin-right: auto;
+            margin-left: auto;
+        }
+    </style>
+    <!-- Firebase SDK 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+    <!-- 필요한 Firebase 기능만 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+    // 웹 앱의 Firebase 구성
+    // 복사한 값 적용 위치
+    const firebaseConfig = {
+        apiKey: "",
+        authDomain: "",
+        databaseURL: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+    };
+
+    // Firebase 초기화
+    firebase.initializeApp(firebaseConfig);
+
+    // 인증과 데이터베이스 참조 생성
+    const auth = firebase.auth();
+    const db = firebase.database();
+    </script>
+</head>
+<body>
+    <!-- 차트를 위한 컨테이너 -->
+    <div>
+        <div id="chart_div"></div>
+    </div>
+    <div>
+        <div id="gauge_div"></div>
+    </div>
+    <script type="text/javascript"
+            src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+        // 현재 차트 패키지 로드
+        google.charts.load('current', {
+        packages: ['corechart', 'line', 'gauge'],
+        });
+		    // API가 로드되었을 때 콜백 함수 설정
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+    // 기본 값으로 데이터 객체 생성
+    let data = google.visualization.arrayToDataTable([
+    ['Time', 'Light Sensor'],
+    ["00:00", 0],
+    ]);
+
+    let gauge_data = google.visualization.arrayToDataTable([
+    ['Light Sensor'],
+    [0],
+    ]);
+
+    // 제목, 색상 등이 포함된 옵션 객체 생성
+    let options = {
+    max: 2048, //4096,
+    hAxis: {
+    //textPosition: 'none',
+    },
+    vAxis: {
+
+    },
+    };
+
+    // 차트 그리기
+    let chart = new google.visualization.LineChart(
+    document.getElementById('chart_div')
+    );
+    chart.draw(data, options);
+
+    let gauge_chart = new google.visualization.Gauge(
+        document.getElementById('gauge_div')
+    );
+    gauge_chart.draw(gauge_data, options);
+
+    // 데이터베이스 경로
+    var dbPath = 'room1';
+
+    // 데이터베이스 참조
+    var dbRef = firebase.database().ref(dbPath);
+
+    // 표시할 최대 데이터 행 수
+    let maxDatas = 50;
+
+    // 최신 측정값 가져와서 차트에 표시 (표시되는 측정값 수는 chartRange 값에 해당)
+    dbRef.orderByKey().limitToLast(maxDatas).on('child_added', snapshot =>{
+    var jsonData = snapshot.toJSON(); // 예: {lightsensor: 2502, timestamp:1641317355}
+
+    // 값 저장
+    var lightsensor = Number(jsonData.lightsensor);
+    var timestamp = epochToDateTime(jsonData.timestamp);
+
+    // 차트에 값 표시
+    if (data.getNumberOfRows() > maxDatas) {
+    data.removeRows(0, data.getNumberOfRows() - maxDatas);
+    }
+    data.addRow([timestamp, lightsensor]);
+    chart.draw(data, options);
+
+    gauge_data.setValue(0, 0, lightsensor);
+    gauge_chart.draw(gauge_data, options);
+    });
+    }
+    // 에포크 Time을 JavaScript Date 객체로 변환
+    function epochToJsDate(epochTime){
+    return new Date(epochTime*1000);
+    }
+
+    // Time을 사람이 읽을 수 있는 형식 (HH:MM)으로 변환
+    function epochToDateTime(epochTime) {
+    var epochDate = new Date(epochToJsDate(epochTime));
+    var dateTime =
+    ("00" + epochDate.getHours()).slice(-2) +
+    ":" +
+    ("00" + epochDate.getMinutes()).slice(-2);
+    return dateTime;
+    }
+    </script>
+</body>
+</html>
+```
+
+<br>
+
+이후, 앞선 코드를 브라우저 창에서 열어주는데   
+해당 예제에서는 크롬 브라우저를 사용하였다.   
+![NKakaoTalk_20240519_194315800_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/9fa45a54-b277-4a8a-b94a-7de3c649c092)   
+![KakaoTalk_20240519_193653140](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f68268e6-0b1f-4f43-87c6-f0c2ae010ea7)   
+   
+<br>
+<br>
+
+CLI
+-
+Firebase는 앱의 공간적 제약을 확장하는 호스팅을 지원하는데,   
+이는 FIrebase CLI 내에서 설정할 수 있다.   
+CLI는 (Command-Line Interface)의 약자로,   
+명령어를 통한 프로젝트의 관리를 돕는다.   
+이와 같은 CLI 설치 방법은 다음과 같다.   
+![NKakaoTalk_20240519_194530836](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/928a7e37-bed4-42d0-9943-13666fd02fc0)   
+![NKakaoTalk_20240519_194530836_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f9027847-9826-4f67-8632-301fdf3481f0)   
+
+<br>
+
+설정 방법은 아래와 같은데,   
+파란 글씨와 밑줄에 해당하는 값을 똑같이 입력한다.   
+![NKakaoTalk_20240519_194530836_02](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/bf52f137-fb5b-42ef-92ad-8ab17a0706b6)   
+![NKakaoTalk_20240519_194530836_03](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/0a065ada-35c4-4128-a442-001ee01c97c3)   
+
+<br>
+
+이 과정에서, CDS 예제에서 작성한 앱 코드값이 담긴   
+파일을 복사하여 public 폴더에 붙여 넣는다.   
+![NKakaoTalk_20240519_194530836_04](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/93ab7092-1c19-4817-9421-07c51f72fe09)   
+
+<br>
+
+이후, 다음 명령어를 사용해 앱 호스팅을 진행한다.   
+![NKakaoTalk_20240519_194530836_05](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/54b031b9-8a57-43db-84b4-5dcc0876d6c3)   
+
+<br>
+
+위 화면에서 언급된 Hosting URL을 통해 접속이 가능하며,   
+해당 예제에서는 크롬 브라우저를 사용하여 이를 확인했다.   
+
+
