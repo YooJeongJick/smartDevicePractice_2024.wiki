@@ -147,7 +147,7 @@ void loop(){
 <br>
 
 기존의 인터넷 설정 역시 동일하다.   
-[Week5_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week5_ESP32WebServer1) (예제 > 기본)      
+[Week05_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week05_ESP32WebServer1) (예제 > 기본)      
 ```
 const char* ssid = "WEBSERVER";
 const char* password = "20240403";
