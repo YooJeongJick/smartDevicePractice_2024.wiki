@@ -198,7 +198,7 @@ void loop() {
 
 앞선 코드 내에선 인터넷과 Firebase 설정이 필수적이며,      
 인터넷 설정은 지난 예제와 동일하다.         
-[Week5_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week05_ESP32WebServer1) (예제 > 기본)   
+[Week05_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week05_ESP32WebServer1) (예제 > 기본)   
 ```
 #define WIFI_SSID "WEBSERVER"
 #define WIFI_PASSWORD "20240403"
