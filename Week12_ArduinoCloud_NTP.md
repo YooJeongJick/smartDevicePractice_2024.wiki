@@ -70,7 +70,7 @@ LED 제어 및 온도, 습도 데이터 모니터링 해볼 것이다.
 
 해당 실습을 위한 준비물 및 회로 연결은 다음과 같다.   
 ![KakaoTalk_20240525_213908508](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/519fd9d6-923f-4b75-b055-78802e00fef2)
-![KakaoTalk_20240525_213908508_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/b6e29eed-ae0b-4eed-877f-de84d7f92604)
+![KakaoTalk_20240526_215809477](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/228c004d-9316-4e74-ab42-b44fcad5d4d6)
 
 <br>
 
