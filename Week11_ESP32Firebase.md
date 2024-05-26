@@ -36,7 +36,7 @@ Firebase의 장점은 백엔드 부문을 구현한다는 것인데
 설정
 -
 예제 실행에 앞서, Firebase 프로젝트 생성이 필요한데,   
-이를 위해 Firebase 공식 홈페이지에 접속해야 한다. (https://firebase.google.com/?hl=ko)    
+이를 위해 Firebase 공식 홈페이지에 접속 및 로그인을 해야 한다. (https://firebase.google.com/?hl=ko)    
 프로젝트 추가 방법은 다음과 같다.   
 ![NKakaoTalk_20240518_171253027](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/5ac70704-b622-49ad-8ff1-fb4e4d7f28ea)   
 ![NKakaoTalk_20240518_171253027_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/97e718a3-97ce-4c58-80b0-d1332ebc82be)   
