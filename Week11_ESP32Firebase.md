@@ -411,7 +411,7 @@ void loop() {
 <br>
 
 앞선 코드 내에선 인터넷과 Firebase 설정이 필수적이며,   
-인터넷 설정은 위와 예제와 동일하다.   
+인터넷 설정은 위의 예제와 동일하다.   
 ```
 #define WIFI_SSID "WEBSERVER"
 #define WIFI_PASSWORD "20240403"
