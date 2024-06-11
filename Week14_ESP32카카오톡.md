@@ -115,7 +115,6 @@ Delete - DELETE
 
 <br>
 <br>
-<br>
 
 기능 구현을 위해선 몇 가지 설정이 필요한데,   
 이와 같은 설정은 카카오톡 개발자 사이트를 통해 이루어진다.   
@@ -126,12 +125,10 @@ https://developers.kakao.com
 
 <br>
 <br>
-<br>
 
 그다음, 애플리케이션을 추가시켜 준다.   
 ![NKakaoTalk_20240611_181359526_01](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/ceffc344-fcda-4a87-98d5-f0c052f42f0c)      
 
-<br>
 <br>
 <br>
 
@@ -143,7 +140,6 @@ https://developers.kakao.com
 
 <br>
 <br>
-<br>
 
 이후 메뉴를 통해 플랫폼 창으로 이동하여 Web 플랫폼을 등록해 준다.   
 ```
@@ -153,16 +149,14 @@ http://localhost
 
 <br>
 <br>
-<br>
 
 다음으로 카카오 로그인 탭으로 이동해 활성화 설정을 진행한다.   
 ![NKakaoTalk_20240611_181359526_04](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/baf4bdf1-fb1f-477a-836e-9315e4ab2ad8)   
 
 <br>
 <br>
-<br>
 
-설정을 완료했다면, 해당 창의 하단으로 가 Redirect URL을 등록한다.   
+설정을 완료했다면, 해당 창의 하단으로 가 Redirect URI을 등록한다.   
 ```
 https://www.example.com/oauth
 ```
@@ -171,13 +165,11 @@ https://www.example.com/oauth
 
 <br>
 <br>
-<br>
 
 이후, 동의항목 탭으로 이동해 아래와 같이 설정한다.   
 ![NKakaoTalk_20240611_181359526_06](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/f08293b7-2642-4db9-9d87-3fdfe10e56fe)   
 ![NKakaoTalk_20240611_181359526_07](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/2ea3970a-2873-446c-9e37-72052c5eff21)   
 
-<br>
 <br>
 <br>
 
@@ -189,12 +181,10 @@ https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=???????????
 
 <br>
 <br>
-<br>
 
 해당 링크의 id=?????????????????????? 부분에    
 앞서 확인한 REST API 값을 붙여 넣는다.   
 
-<br>
 <br>
 <br>
 
@@ -205,9 +195,8 @@ https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=???????????
 
 <br>
 <br>
-<br>
 
-앞선 과정으로 얻은 REST API, Redirect URL, Authorization code를 통해    
+앞선 과정으로 얻은 REST API, Redirect URI, Authorization code를 통해    
 Access 토큰 및 Refresh 토큰을 발급받을 수 있다.   
 다음 코드의 REST_API_KEY, REDIRECT_URI, AUTHORIZE_CODE 부분을   
 해당하는 내용으로 바꿔준 뒤, 윈도우의 cmd 창에 입력한다.    
@@ -217,13 +206,11 @@ curl -v -X POST "https://kauth.kakao.com/oauth/token" -H "Content-Type: applicat
 
 <br>
 <br>
-<br>
 
 이에 대한 결과는 아래와 같다.   
 ![NKakaoTalk_20240611_181359526_09](https://github.com/YooJeongJick/smartDevicePractice_2024/assets/145202997/23a7d2fc-a6bc-4ec1-b5b4-32d5dfb00ecb)   
 > 예제에 활용   
 
-<br>
 <br>
 <br>
 
@@ -402,7 +389,6 @@ bool update_access_token() {
 
 <br>
 <br>
-<br>
 
 인터넷 설정은 앞선 실습과 동일하다.   
 [Week05_ESP32WebServer1](https://github.com/YooJeongJick/smartDevicePractice_2024/wiki/Week05_ESP32WebServer1) (예제 > 기본)       
@@ -413,7 +399,6 @@ const char *password = "Your_Password";  // 사용하는 WiFi 네트워크 비�
 
 <br>
 <br>
-<br>
 
 앞서 준비한 REST API, Access 토큰, Refresh 토큰 설정은 아래와 같다.   
 ```
@@ -422,7 +407,6 @@ String access_token = "Access token";
 String refresh_token = "Refresh token";
 ```
 
-<br>
 <br>
 <br>
 
